@@ -1,0 +1,39 @@
+[package]
+name = "channelpilot"
+version = "1.0.0"
+description = "Multi-channel YouTube publishing studio with a sequential upload queue"
+authors = ["ChannelPilot"]
+edition = "2021"
+rust-version = "1.92"
+
+[lib]
+name = "channelpilot_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "net", "io-util", "fs", "macros"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+uuid = { version = "1", features = ["v4"] }
+url = "2"
+open = "5"
+rfd = "0.15"
+directories = "6"
+base64 = "0.22"
+sha2 = "0.10"
+rand = "0.8"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = "thin"
+opt-level = "s"
+strip = true

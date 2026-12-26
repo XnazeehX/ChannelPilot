@@ -1,0 +1,23 @@
+# This workspace is a shared folder. Track only the ChannelPilot app.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vite.config.ts
+!/src/
+!/public/
+!/scripts/
+!/src-tauri/
+
+# Generated / build output inside the tracked folders
+/src-tauri/target/
+/src-tauri/gen/
+
+# Local QA and logs
+qa-out/
+qa-artifacts/
+*.log
+.DS_Store
