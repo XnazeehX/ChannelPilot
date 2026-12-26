@@ -1,6 +1,7 @@
 # This workspace is a shared folder. Track only the ChannelPilot app.
 /*
 !/.gitignore
+!/LICENSE
 !/README.md
 !/index.html
 !/package.json
@@ -11,6 +12,7 @@
 !/public/
 !/scripts/
 !/src-tauri/
+!/packages/
 
 # Generated / build output inside the tracked folders
 /src-tauri/target/

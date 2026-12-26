@@ -1,0 +1,36 @@
+{
+  "name": "youtube-quota-meter",
+  "version": "0.1.0",
+  "description": "Dependency-free YouTube Data API v3 quota meter: cost table, separate uploads bucket, and daily reset at midnight Pacific.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "youtube",
+    "youtube-api",
+    "quota",
+    "rate-limit",
+    "videos.insert"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "npm run build && npm test"
+  }
+}
