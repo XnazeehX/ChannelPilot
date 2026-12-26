@@ -1,7 +1,9 @@
 # This workspace is a shared folder. Track only the ChannelPilot app.
 /*
 !/.gitignore
+!/.github/
 !/LICENSE
+!/CONTRIBUTING.md
 !/README.md
 !/index.html
 !/package.json
@@ -17,6 +19,9 @@
 # Generated / build output inside the tracked folders
 /src-tauri/target/
 /src-tauri/gen/
+/packages/*/target/
+/packages/*/node_modules/
+/packages/youtube-oauth-loopback/Cargo.lock
 
 # Local QA and logs
 qa-out/

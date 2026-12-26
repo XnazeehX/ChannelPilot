@@ -1,14 +1,14 @@
+import { DEFAULT_GENERAL_LIMIT, DEFAULT_UPLOAD_LIMIT, QUOTA_COSTS } from "youtube-quota-meter";
 import type { Privacy } from "../types";
+
+export { DEFAULT_GENERAL_LIMIT as DEFAULT_QUOTA_LIMIT, DEFAULT_UPLOAD_LIMIT };
 
 export const MIN_COOLDOWN_SECS = 120;
 export const MAX_COOLDOWN_SECS = 3600;
 export const DEFAULT_COOLDOWN_SECS = 120;
-export const DEFAULT_QUOTA_LIMIT = 10000;
-/** videos.insert has its own daily bucket: 100 uploads/day per Google Cloud project by default. */
-export const DEFAULT_UPLOAD_LIMIT = 100;
 /** General-quota costs of optional extras attached after an upload. */
-export const EST_CAPTION_QUOTA = 400;
-export const EST_WRITE_QUOTA = 50;
+export const EST_CAPTION_QUOTA = QUOTA_COSTS.caption;
+export const EST_WRITE_QUOTA = QUOTA_COSTS.write;
 
 export const CATEGORIES: { id: string; label: string }[] = [
   { id: "1", label: "Film & Animation" },

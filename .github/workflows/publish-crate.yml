@@ -1,0 +1,22 @@
+name: Publish youtube-oauth-loopback
+
+on:
+  push:
+    tags:
+      - "youtube-oauth-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/youtube-oauth-loopback
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --all-targets
+      - run: cargo publish --token "${{ secrets.CRATES_IO_TOKEN }}"

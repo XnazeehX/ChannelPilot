@@ -1,5 +1,10 @@
 # ChannelPilot
 
+[![CI](https://github.com/XnazeehX/ChannelPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/XnazeehX/ChannelPilot/actions/workflows/ci.yml)
+[![npm: youtube-quota-meter](https://img.shields.io/npm/v/youtube-quota-meter?label=youtube-quota-meter)](https://www.npmjs.com/package/youtube-quota-meter)
+[![crates.io: youtube-oauth-loopback](https://img.shields.io/crates/v/youtube-oauth-loopback?label=youtube-oauth-loopback)](https://crates.io/crates/youtube-oauth-loopback)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A fast, local Windows desktop app for running many YouTube channels from one place. Connect as many Google accounts as you like, keep every channel’s library and uploads separate, and publish videos one at a time with a guaranteed gap between uploads.
 
 Built with **Tauri 2** (Rust backend) and **React 19 + TypeScript + Vite** (WebView2 frontend). The interface ships with ten built-in themes and a distraction-free Channels page. Everything runs on your PC: the Rust backend talks to Google/YouTube directly, and no ChannelPilot server or telemetry is involved.
@@ -128,7 +133,22 @@ scripts/
   make_icon.py               Generates app icons from the brand mark
   qa-ui.mjs, qa-flows.mjs    Browser QA scripts for the demo mode (Playwright + installed Edge)
   qa-desktop.mjs             Inspects the running desktop build through WebView2 remote debugging
+packages/
+  youtube-quota/             youtube-quota-meter — npm package (TypeScript, MIT)
+  youtube-oauth-loopback/    youtube-oauth-loopback — Rust crate (MIT)
+.github/
+  workflows/                 CI, npm publish on youtube-quota-v* tag, crate publish on youtube-oauth-v* tag
+CONTRIBUTING.md              Build/test commands and PR rules
 ```
+
+### Extracted packages
+
+Two reusable pieces of ChannelPilot live in `packages/` and version independently:
+
+| Package | Registry | What it does |
+| --- | --- | --- |
+| [`youtube-quota-meter`](packages/youtube-quota) | npm | Dependency-free YouTube Data API v3 quota metering: cost table, separate 10,000-unit general and 100-upload buckets, all-or-nothing spend, automatic midnight-Pacific reset, snapshot/restore. |
+| [`youtube-oauth-loopback`](packages/youtube-oauth-loopback) | crates.io | Async loopback OAuth 2.0 + PKCE flow for desktop apps with Google/YouTube defaults: listener, state check, code exchange, refresh, revoke, typed errors. |
 
 ### Demo mode for UI work
 

@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  youtube-quota-package:
+    name: youtube-quota-meter (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    defaults:
+      run:
+        working-directory: packages/youtube-quota
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: packages/youtube-quota/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Verify package contents
+        run: npm pack --dry-run
+
+  app-frontend:
+    name: ChannelPilot frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  rust-oauth-crate:
+    name: youtube-oauth-loopback
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/youtube-oauth-loopback
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --all-targets
+      - run: cargo package --no-verify --allow-dirty

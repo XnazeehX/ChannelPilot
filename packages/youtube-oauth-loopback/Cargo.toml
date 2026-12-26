@@ -1,0 +1,27 @@
+[package]
+name = "youtube-oauth-loopback"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Loopback OAuth 2.0 + PKCE helper for installed desktop apps, with Google/YouTube defaults"
+license = "MIT"
+repository = "https://github.com/XnazeehX/ChannelPilot"
+homepage = "https://github.com/XnazeehX/ChannelPilot"
+documentation = "https://docs.rs/youtube-oauth-loopback"
+readme = "README.md"
+keywords = ["oauth", "pkce", "loopback", "google", "youtube"]
+categories = ["authentication", "web-programming::http-client"]
+
+[dependencies]
+base64 = "0.22"
+open = "5"
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["net", "io-util", "time"] }
+url = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }

@@ -1,0 +1,31 @@
+name: Publish youtube-quota-meter
+
+on:
+  push:
+    tags:
+      - "youtube-quota-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/youtube-quota
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+          cache-dependency-path: packages/youtube-quota/package-lock.json
+      - run: npm ci
+      # prepublishOnly rebuilds and runs the full test suite before the tarball is accepted.
+      - run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
